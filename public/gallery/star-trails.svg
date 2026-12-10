@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="深蓝夜空中的星轨与远山剪影">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070e1a" />
+      <stop offset="0.55" stop-color="#122033" />
+      <stop offset="1" stop-color="#24374c" />
+    </linearGradient>
+    <radialGradient id="horizon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5d7d92" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#5d7d92" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0.55 0.55 0 0" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#night)" />
+  <ellipse cx="640" cy="790" rx="520" ry="160" fill="url(#horizon)" />
+
+  <g fill="#e8eef7">
+    <circle cx="140" cy="110" r="1.6" opacity="0.8" />
+    <circle cx="260" cy="180" r="2" opacity="0.7" />
+    <circle cx="390" cy="90" r="1.4" opacity="0.65" />
+    <circle cx="520" cy="150" r="1.8" opacity="0.85" />
+    <circle cx="690" cy="100" r="1.5" opacity="0.6" />
+    <circle cx="840" cy="170" r="2.2" opacity="0.8" />
+    <circle cx="980" cy="120" r="1.5" opacity="0.7" />
+    <circle cx="1100" cy="200" r="1.8" opacity="0.6" />
+    <circle cx="200" cy="320" r="1.4" opacity="0.5" />
+    <circle cx="1080" cy="350" r="1.7" opacity="0.55" />
+    <circle cx="760" cy="300" r="1.2" opacity="0.45" />
+    <circle cx="920" cy="260" r="1.4" opacity="0.5" />
+  </g>
+
+  <g fill="none" stroke="#cfe0f2" stroke-linecap="round">
+    <circle cx="640" cy="1180" r="420" stroke-width="2" opacity="0.4" />
+    <circle cx="640" cy="1180" r="470" stroke-width="1.6" opacity="0.32" />
+    <circle cx="640" cy="1180" r="520" stroke-width="2.4" opacity="0.26" />
+    <circle cx="640" cy="1180" r="575" stroke-width="1.4" opacity="0.3" />
+    <circle cx="640" cy="1180" r="630" stroke-width="2" opacity="0.22" />
+    <circle cx="640" cy="1180" r="690" stroke-width="1.6" opacity="0.2" />
+    <circle cx="640" cy="1180" r="748" stroke-width="2.4" opacity="0.14" />
+  </g>
+
+  <g fill="none" stroke="#aebfd4" stroke-linecap="round" opacity="0.5">
+    <circle cx="640" cy="1180" r="440" stroke-width="1.2" stroke-dasharray="90 26 180 40" />
+    <circle cx="640" cy="1180" r="545" stroke-width="1" stroke-dasharray="140 30 60 20" />
+    <circle cx="640" cy="1180" r="660" stroke-width="1.4" stroke-dasharray="200 50 80 30" />
+  </g>
+
+  <circle cx="640" cy="720" r="3.4" fill="#f0e7d2" />
+  <circle cx="640" cy="720" r="40" fill="#f0e7d2" opacity="0.1" filter="url(#soft)" />
+
+  <path d="M0 790 L110 700 L210 760 L330 660 L430 752 L520 700 L610 770 L720 690 L820 766 L940 700 L1050 764 L1150 716 L1200 752 L1200 900 L0 900 Z" fill="#101a22" />
+  <path d="M0 840 L160 790 L320 844 L500 796 L680 850 L860 804 L1040 856 L1200 812 L1200 900 L0 900 Z" fill="#0a1117" />
+
+  <g fill="#070c10">
+    <path d="M150 900 L150 812 L160 812 L168 900 Z" />
+    <path d="M128 848 L150 792 L172 848 Z" />
+    <path d="M136 818 L150 776 L164 818 Z" />
+    <path d="M1010 900 L1010 830 L1018 830 L1024 900 Z" />
+    <path d="M992 862 L1010 816 L1028 862 Z" />
+  </g>
+
+  <rect width="1200" height="900" filter="url(#grain)" opacity="0.45" />
+</svg>

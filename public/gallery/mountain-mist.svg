@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="晨雾中的层叠山峦">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef0e6" />
+      <stop offset="0.6" stop-color="#e2e5d6" />
+      <stop offset="1" stop-color="#c9d1bd" />
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7c1b0" />
+      <stop offset="1" stop-color="#98a68f" />
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b9a83" />
+      <stop offset="1" stop-color="#6e7f68" />
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c6f57" />
+      <stop offset="1" stop-color="#3f4f3c" />
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="22" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0.55 0.55 0 0" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#sky)" />
+  <circle cx="850" cy="225" r="96" fill="#f3e4c6" opacity="0.6" filter="url(#soft)" />
+
+  <path d="M0 520 L120 430 L235 505 L400 355 L545 505 L690 420 L850 525 L1010 435 L1200 545 L1200 900 L0 900 Z" fill="url(#far)" opacity="0.75" />
+  <path d="M0 610 L170 500 L310 590 L470 470 L640 610 L800 505 L980 615 L1130 530 L1200 570 L1200 900 L0 900 Z" fill="url(#mid)" opacity="0.85" />
+
+  <ellipse cx="520" cy="585" rx="560" ry="58" fill="url(#haze)" filter="url(#soft)" />
+  <ellipse cx="880" cy="650" rx="480" ry="46" fill="url(#haze)" filter="url(#soft)" opacity="0.8" />
+
+  <path d="M0 735 L150 640 L280 720 L430 610 L590 745 L760 655 L930 750 L1080 675 L1200 735 L1200 900 L0 900 Z" fill="url(#near)" />
+  <path d="M0 800 L180 742 L360 806 L560 736 L760 812 L980 748 L1200 806 L1200 900 L0 900 Z" fill="#37452f" opacity="0.9" />
+
+  <g fill="#2f3b2a" opacity="0.8">
+    <path d="M150 830 l22 -92 l22 92 z" />
+    <path d="M196 848 l17 -70 l17 70 z" />
+    <path d="M985 842 l24 -100 l24 100 z" />
+    <path d="M1032 858 l18 -74 l18 74 z" />
+  </g>
+
+  <ellipse cx="600" cy="760" rx="700" ry="40" fill="#ffffff" opacity="0.18" filter="url(#soft)" />
+  <rect width="1200" height="900" filter="url(#grain)" opacity="0.35" />
+</svg>

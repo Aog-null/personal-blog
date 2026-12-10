@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="夕阳沉入海面，水面泛起橘色光带">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efc79f" />
+      <stop offset="0.45" stop-color="#eda47a" />
+      <stop offset="0.78" stop-color="#d97850" />
+      <stop offset="1" stop-color="#b85a3c" />
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f4a35" />
+      <stop offset="0.4" stop-color="#6f3526" />
+      <stop offset="1" stop-color="#43201a" />
+    </linearGradient>
+    <radialGradient id="sun-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9c2" stop-opacity="0.95" />
+      <stop offset="0.4" stop-color="#ffc98d" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#ffb06b" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0.55 0.55 0 0" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#sky)" />
+  <circle cx="600" cy="555" r="230" fill="url(#sun-glow)" filter="url(#soft)" />
+  <circle cx="600" cy="552" r="76" fill="#ffe7bb" opacity="0.95" />
+
+  <g fill="#e6a37f" opacity="0.28">
+    <ellipse cx="330" cy="300" rx="240" ry="18" filter="url(#soft)" />
+    <ellipse cx="820" cy="380" rx="280" ry="14" filter="url(#soft)" />
+    <ellipse cx="540" cy="430" rx="200" ry="12" filter="url(#soft)" />
+  </g>
+
+  <rect y="590" width="1200" height="310" fill="url(#sea)" />
+  <path d="M0 590 L1200 590 L1200 604 L0 604 Z" fill="#d9835d" opacity="0.35" />
+
+  <g fill="#ffd9a0">
+    <rect x="596" y="604" width="8" height="230" opacity="0.35" />
+    <rect x="566" y="620" width="22" height="6" opacity="0.5" />
+    <rect x="614" y="650" width="30" height="7" opacity="0.42" />
+    <rect x="548" y="686" width="34" height="6" opacity="0.36" />
+    <rect x="622" y="720" width="44" height="7" opacity="0.3" />
+    <rect x="540" y="762" width="48" height="6" opacity="0.24" />
+    <rect x="630" y="800" width="52" height="7" opacity="0.2" />
+  </g>
+
+  <g stroke="#f0b183" stroke-width="2" opacity="0.22">
+    <path d="M0 650 C 240 642, 420 660, 640 650 S 980 660, 1200 648" fill="none" />
+    <path d="M0 706 C 260 698, 460 716, 700 704 S 1020 716, 1200 702" fill="none" />
+    <path d="M0 770 C 280 762, 480 780, 720 768 S 1040 780, 1200 766" fill="none" />
+    <path d="M0 836 C 300 828, 520 846, 760 834 S 1060 846, 1200 832" fill="none" />
+  </g>
+
+  <g fill="#2e1712" opacity="0.85">
+    <path d="M0 900 L0 812 L120 796 L240 828 L360 806 L470 850 L560 900 Z" />
+    <path d="M1200 900 L1200 800 L1080 786 L960 820 L860 800 L760 852 L700 900 Z" />
+  </g>
+
+  <g stroke="#1f100c" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <path d="M1030 812 L1010 900" />
+    <path d="M1080 820 L1090 900" />
+    <path d="M980 846 L960 900" />
+  </g>
+
+  <rect width="1200" height="900" filter="url(#grain)" opacity="0.38" />
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="午后阳光透过窗户投下的光斑">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3d3b9" />
+      <stop offset="0.6" stop-color="#d8c5a6" />
+      <stop offset="1" stop-color="#c4ae8c" />
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#fff6df" stop-opacity="0.95" />
+      <stop offset="0.75" stop-color="#ffefce" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#ffefce" stop-opacity="0.15" />
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="shadows">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0.5 0.5 0 0" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#wall)" />
+  <rect width="1200" height="900" fill="#b59a74" opacity="0.12" />
+
+  <g filter="url(#soft)">
+    <polygon points="180,90 760,40 860,640 260,720" fill="url(#light)" />
+    <polygon points="300,120 520,100 560,430 340,460" fill="#fff8e6" opacity="0.5" />
+  </g>
+
+  <g filter="url(#shadows)" fill="#8f7048" opacity="0.25">
+    <rect x="300" y="150" width="14" height="290" />
+    <rect x="548" y="140" width="14" height="292" />
+    <rect x="305" y="288" width="254" height="12" />
+  </g>
+
+  <g fill="#3f4a36" opacity="0.72">
+    <path d="M900 840 C 890 690, 900 540, 960 430 L972 434 C 935 555, 928 700, 940 840 Z" />
+    <path d="M946 520 C 1010 470, 1080 462, 1130 486 C 1068 506, 1008 526, 960 546 Z" />
+    <path d="M930 610 C 986 570, 1050 566, 1092 588 C 1038 606, 986 622, 944 634 Z" />
+    <path d="M950 690 C 1000 654, 1056 650, 1094 670 C 1046 686, 1000 700, 962 710 Z" />
+    <path d="M930 470 C 878 428, 820 418, 780 438 C 832 458, 882 474, 918 498 Z" opacity="0.7" />
+  </g>
+
+  <g opacity="0.5">
+    <ellipse cx="960" cy="852" rx="150" ry="18" fill="#7d613d" filter="url(#soft)" />
+  </g>
+
+  <path d="M0 760 L1200 700 L1200 900 L0 900 Z" fill="#c9b393" opacity="0.55" />
+  <path d="M0 760 L1200 700" stroke="#a98f6c" stroke-width="2" opacity="0.4" />
+
+  <g opacity="0.22" stroke="#7c6342" stroke-width="2">
+    <path d="M0 806 L1200 746" />
+    <path d="M0 852 L1200 792" />
+  </g>
+
+  <rect width="1200" height="900" filter="url(#grain)" opacity="0.38" />
+</svg>

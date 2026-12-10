@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="雪线之上的冷色山脊">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa0ad" />
+      <stop offset="0.55" stop-color="#b9c3c9" />
+      <stop offset="1" stop-color="#e7e2d8" />
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d6a6d" />
+      <stop offset="1" stop-color="#394446" />
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf9f4" />
+      <stop offset="1" stop-color="#d9d7d0" />
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0.5 0.5 0 0" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#sky)" />
+  <circle cx="300" cy="200" r="110" fill="#f3ede0" opacity="0.35" filter="url(#soft)" />
+
+  <path d="M0 570 L150 380 L250 470 L400 300 L520 470 L610 400 L760 560 L880 430 L1020 570 L1120 480 L1200 560 L1200 900 L0 900 Z" fill="#cdd3d2" opacity="0.65" />
+  <path d="M0 640 L170 470 L300 590 L470 410 L600 600 L720 520 L880 660 L1010 540 L1200 650 L1200 900 L0 900 Z" fill="url(#ridge)" opacity="0.9" />
+
+  <path d="M400 300 L470 390 L430 380 L455 440 L400 400 L350 450 L370 380 L330 370 Z" fill="url(#snow)" opacity="0.9" />
+  <path d="M880 430 L930 500 L900 490 L915 535 L875 505 L842 535 L855 488 L828 480 Z" fill="url(#snow)" opacity="0.75" />
+
+  <path d="M0 760 L200 660 L380 740 L560 665 L760 760 L960 680 L1200 760 L1200 900 L0 900 Z" fill="#2f393a" />
+  <path d="M0 820 L230 770 L420 826 L640 772 L860 830 L1080 780 L1200 812 L1200 900 L0 900 Z" fill="#222b2b" />
+
+  <g fill="#f2efe8" opacity="0.35">
+    <path d="M180 745 l60 -14 l45 22 l-58 10 z" />
+    <path d="M720 760 l70 -12 l52 20 l-66 12 z" />
+    <path d="M1000 786 l58 -10 l44 18 l-60 10 z" />
+  </g>
+
+  <rect width="1200" height="900" filter="url(#grain)" opacity="0.4" />
+</svg>
