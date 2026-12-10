@@ -43,15 +43,35 @@ export async function localGetUserById(id: string): Promise<User | null> {
 }
 
 export async function localGetUserByEmail(email: string): Promise<StoredUser | null> {
+  if (!email) return null;
   const all = await readAll();
-  return all.find((item) => item.email.toLowerCase() === email.toLowerCase()) ?? null;
+  return all.find((item) => (item.email ?? "").toLowerCase() === email.toLowerCase()) ?? null;
+}
+
+export async function localGetUserByUsername(username: string): Promise<StoredUser | null> {
+  if (!username) return null;
+  const all = await readAll();
+  const key = username.toLowerCase();
+  return all.find((item) => (item.username ?? "").toLowerCase() === key) ?? null;
+}
+
+export async function localGetUserWithPasswordById(id: string): Promise<StoredUser | null> {
+  const all = await readAll();
+  return all.find((item) => item.id === id) ?? null;
 }
 
 export async function localCreateUser(user: StoredUser): Promise<User> {
   const all = await readAll();
-  if (all.some((item) => item.email.toLowerCase() === user.email.toLowerCase())) {
+  const email = (user.email ?? "").toLowerCase();
+  const username = (user.username ?? "").toLowerCase();
+
+  if (email && all.some((item) => (item.email ?? "").toLowerCase() === email)) {
     throw new Error("EMAIL_TAKEN");
   }
+  if (username && all.some((item) => (item.username ?? "").toLowerCase() === username)) {
+    throw new Error("USERNAME_TAKEN");
+  }
+
   all.push(user);
   await writeAll(all);
   return toPublicUser(user);

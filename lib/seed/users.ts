@@ -9,6 +9,7 @@ import type { StoredUser } from "../types";
 export const seedUsers: StoredUser[] = [
   {
     id: "user-local-admin",
+    username: "admin",
     email: "admin@example.com",
     name: "站长",
     role: "admin",

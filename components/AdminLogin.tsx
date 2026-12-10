@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 
 export function AdminLogin() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [account, setAccount] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,7 +22,7 @@ export function AdminLogin() {
       const response = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ account, password }),
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string };
 
@@ -42,14 +42,13 @@ export function AdminLogin() {
   return (
     <form className="admin-card" onSubmit={handleSubmit}>
       <div className="form-field">
-        <label htmlFor="admin-email">邮箱</label>
+        <label htmlFor="admin-account">账号</label>
         <input
-          id="admin-email"
-          type="email"
+          id="admin-account"
           autoComplete="username"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder="admin@example.com"
+          value={account}
+          onChange={(event) => setAccount(event.target.value)}
+          placeholder="用户名或邮箱"
           required
         />
       </div>

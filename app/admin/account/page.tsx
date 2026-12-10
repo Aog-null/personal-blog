@@ -53,9 +53,15 @@ export default async function AccountPage() {
               <strong>{user.name}</strong>
             </div>
             <div>
-              <span>邮箱</span>
-              <strong>{user.email}</strong>
+              <span>账号</span>
+              <strong>{user.username ? `@${user.username}` : user.email}</strong>
             </div>
+            {user.username && user.email && (
+              <div>
+                <span>邮箱</span>
+                <strong>{user.email}</strong>
+              </div>
+            )}
             <div>
               <span>角色</span>
               <strong>

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { getUserByEmailWithPassword, updateUserRecord } from "@/lib/data/repository";
+import { getUserByIdWithPassword, updateUserRecord } from "@/lib/data/repository";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { isValidPassword } from "@/lib/user-input";
 
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const stored = await getUserByEmailWithPassword(currentUser.email);
+    const stored = await getUserByIdWithPassword(currentUser.id);
     if (!stored || !verifyPassword(currentPassword, stored.passwordHash)) {
       return NextResponse.json({ error: "当前密码不正确。" }, { status: 400 });
     }

@@ -55,6 +55,8 @@ export type UserStatus = "active" | "disabled" | "pending";
 
 export interface User {
   id: string;
+  username: string;
+  /** 用户名注册的账号没有邮箱，此处为空字符串 */
   email: string;
   name: string;
   role: UserRole;
@@ -67,7 +69,8 @@ export interface StoredUser extends User {
 }
 
 export interface CreateUserInput {
-  email: string;
+  username: string;
+  email?: string;
   name: string;
   role: UserRole;
   password: string;

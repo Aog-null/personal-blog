@@ -62,7 +62,8 @@ interface MessageRow {
 
 interface UserRow {
   id: string;
-  email: string;
+  username: string | null;
+  email: string | null;
   name: string;
   role: UserRole;
   status: UserStatus;
@@ -98,7 +99,8 @@ function mapMessage(row: MessageRow): Message {
 function mapUser(row: UserRow): User {
   return {
     id: row.id,
-    email: row.email,
+    username: row.username ?? "",
+    email: row.email ?? "",
     name: row.name,
     role: row.role,
     status: row.status,
@@ -306,7 +308,7 @@ export async function deleteMessage(id: string): Promise<boolean> {
   return true;
 }
 
-const USER_FIELDS = "id, email, name, role, status, created_at";
+const USER_FIELDS = "id, username, email, name, role, status, created_at";
 
 export async function getUserById(id: string): Promise<User | null> {
   if (!isSupabaseConfigured()) return localUsers.localGetUserById(id);
@@ -321,9 +323,38 @@ export async function getUserById(id: string): Promise<User | null> {
   return data ? mapUser(data as UserRow) : null;
 }
 
+export async function getUserByIdWithPassword(id: string): Promise<StoredUser | null> {
+  if (!isSupabaseConfigured()) return localUsers.localGetUserWithPasswordById(id);
+
+  const { data, error } = await getSupabase()
+    .from("users")
+    .select(`${USER_FIELDS}, password_hash`)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) throw new Error(`读取用户失败：${error.message}`);
+  return data ? mapStoredUser(data as UserRow) : null;
+}
+
+export async function getUserByUsernameWithPassword(
+  username: string,
+): Promise<StoredUser | null> {
+  if (!isSupabaseConfigured()) return localUsers.localGetUserByUsername(username);
+
+  const { data, error } = await getSupabase()
+    .from("users")
+    .select(`${USER_FIELDS}, password_hash`)
+    .eq("username", username.toLowerCase())
+    .maybeSingle();
+
+  if (error) throw new Error(`读取用户失败：${error.message}`);
+  return data ? mapStoredUser(data as UserRow) : null;
+}
+
 export async function getUserByEmailWithPassword(
   email: string,
 ): Promise<StoredUser | null> {
+  if (!email) return null;
   if (!isSupabaseConfigured()) return localUsers.localGetUserByEmail(email);
 
   const { data, error } = await getSupabase()
@@ -349,18 +380,22 @@ export async function getAllUsers(): Promise<User[]> {
 }
 
 export async function createUserRecord(input: {
-  email: string;
+  username?: string;
+  email?: string;
   name: string;
   role: UserRole;
   passwordHash: string;
   status?: UserStatus;
 }): Promise<User> {
   const status = input.status ?? "active";
+  const username = input.username?.trim().toLowerCase() ?? "";
+  const email = input.email?.trim().toLowerCase() ?? "";
 
   if (!isSupabaseConfigured()) {
     return localUsers.localCreateUser({
       id: crypto.randomUUID(),
-      email: input.email,
+      username,
+      email,
       name: input.name,
       role: input.role,
       status,
@@ -372,7 +407,8 @@ export async function createUserRecord(input: {
   const { data, error } = await getSupabase()
     .from("users")
     .insert({
-      email: input.email,
+      username: username || null,
+      email: email || null,
       name: input.name,
       role: input.role,
       status,
@@ -382,7 +418,10 @@ export async function createUserRecord(input: {
     .single();
 
   if (error) {
-    if (error.code === "23505") throw new Error("EMAIL_TAKEN");
+    if (error.code === "23505") {
+      if (error.message.toLowerCase().includes("username")) throw new Error("USERNAME_TAKEN");
+      throw new Error("EMAIL_TAKEN");
+    }
     throw new Error(`创建用户失败：${error.message}`);
   }
   return mapUser(data as UserRow);

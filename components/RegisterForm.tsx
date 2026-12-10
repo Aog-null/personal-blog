@@ -3,16 +3,14 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
-export function RegisterForm({ emailEnabled }: { emailEnabled: boolean }) {
+export function RegisterForm() {
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [done, setDone] = useState<{ requiresVerification: boolean; email: string } | null>(
-    null,
-  );
+  const [done, setDone] = useState<{ username: string } | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,19 +32,16 @@ export function RegisterForm({ emailEnabled }: { emailEnabled: boolean }) {
       const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name, username, password }),
       });
       const data = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
-        requiresVerification?: boolean;
+        username?: string;
         error?: string;
       };
       if (!response.ok) throw new Error(data.error ?? "注册失败，请稍后再试。");
 
-      setDone({
-        requiresVerification: Boolean(data.requiresVerification),
-        email,
-      });
+      setDone({ username: data.username ?? username });
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "注册失败，请稍后再试。");
     } finally {
@@ -58,15 +53,9 @@ export function RegisterForm({ emailEnabled }: { emailEnabled: boolean }) {
     return (
       <div className="admin-card">
         <h2>注册成功</h2>
-        {done.requiresVerification ? (
-          <p className="admin-hint">
-            验证邮件已发送到 {done.email}，请点击邮件中的链接完成验证后再登录。验证后账号默认为「成员」，需要管理员开通后台权限。没收到可以检查垃圾邮件，或联系管理员。
-          </p>
-        ) : (
-          <p className="admin-hint">
-            账号已创建，现在可以使用 {done.email} 和刚才设置的密码登录。账号默认为「成员」，暂无后台权限，需要管理员开通。
-          </p>
-        )}
+        <p className="admin-hint">
+          账号已创建，现在可以使用「{done.username}」和刚才设置的密码登录。账号默认为「成员」，暂无后台权限，需要管理员开通。
+        </p>
         <div className="admin-form-actions">
           <Link className="btn" href="/admin">
             前往登录
@@ -91,14 +80,15 @@ export function RegisterForm({ emailEnabled }: { emailEnabled: boolean }) {
       </div>
 
       <div className="form-field">
-        <label htmlFor="register-email">邮箱</label>
+        <label htmlFor="register-username">账号</label>
         <input
-          id="register-email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder="name@example.com"
+          id="register-username"
+          autoComplete="username"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+          placeholder="3-20 位字母、数字或下划线"
+          minLength={3}
+          maxLength={20}
           required
         />
       </div>
@@ -148,14 +138,10 @@ export function RegisterForm({ emailEnabled }: { emailEnabled: boolean }) {
       <p className="auth-links">
         <span>已有账号？</span>
         <Link href="/admin">去登录</Link>
-        <span aria-hidden="true">·</span>
-        <Link href="/forgot-password">忘记密码？</Link>
       </p>
-      {!emailEnabled && (
-        <p className="admin-hint">
-          当前没有配置邮件服务，注册后可直接登录；账号默认为成员，暂无后台权限，忘记密码需要联系管理员重置。
-        </p>
-      )}
+      <p className="admin-hint">
+        注册不需要邮箱验证，提交后可直接登录；忘记密码需要联系管理员重置。
+      </p>
     </form>
   );
 }

@@ -234,7 +234,10 @@ export function AdminUsers({
                     )}
                     {isSelf && <span className="user-self">当前登录</span>}
                   </div>
-                  <p className="user-email">{user.email}</p>
+                  <p className="user-email">
+                    {user.username ? `@${user.username}` : user.email}
+                    {user.username && user.email ? ` · ${user.email}` : ""}
+                  </p>
                   <p className="user-meta">加入于 {formatDate(user.createdAt)}</p>
                 </div>
 

@@ -1,34 +1,39 @@
 import { NextResponse } from "next/server";
 import { SESSION_COOKIE, SESSION_MAX_AGE, createSessionToken } from "@/lib/auth";
-import { getUserByEmailWithPassword } from "@/lib/data/repository";
+import {
+  getUserByEmailWithPassword,
+  getUserByUsernameWithPassword,
+} from "@/lib/data/repository";
 import { verifyPassword } from "@/lib/password";
-import { isValidEmail, normalizeEmail } from "@/lib/user-input";
+import { normalizeAccount } from "@/lib/user-input";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as
-    | { email?: unknown; password?: unknown }
+    | { account?: unknown; email?: unknown; password?: unknown }
     | null;
 
-  const email = normalizeEmail(body?.email);
+  const account = normalizeAccount(body?.account ?? body?.email);
   const password = typeof body?.password === "string" ? body.password : "";
 
-  if (!isValidEmail(email) || !password) {
-    return NextResponse.json({ error: "请填写有效的邮箱和密码。" }, { status: 400 });
+  if (!account || !password) {
+    return NextResponse.json({ error: "请填写账号和密码。" }, { status: 400 });
   }
 
   try {
-    const user = await getUserByEmailWithPassword(email);
+    const user = account.includes("@")
+      ? await getUserByEmailWithPassword(account)
+      : await getUserByUsernameWithPassword(account);
 
     if (!user || !verifyPassword(password, user.passwordHash)) {
-      return NextResponse.json({ error: "邮箱或密码不正确。" }, { status: 401 });
+      return NextResponse.json({ error: "账号或密码不正确。" }, { status: 401 });
     }
 
     if (user.status === "pending") {
       return NextResponse.json(
-        { error: "邮箱尚未验证，请先查收验证邮件，或联系管理员启用账号。" },
+        { error: "账号尚未启用，请联系管理员。" },
         { status: 403 },
       );
     }
@@ -44,7 +49,7 @@ export async function POST(request: Request) {
       ok: true,
       user: {
         id: user.id,
-        email: user.email,
+        username: user.username,
         name: user.name,
         role: user.role,
       },

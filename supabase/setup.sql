@@ -128,7 +128,8 @@ grant insert on public.messages to anon, authenticated;
 
 create table if not exists public.users (
   id uuid primary key default gen_random_uuid(),
-  email text not null unique,
+  username text,
+  email text unique,
   name text not null,
   role text not null default 'editor' check (role in ('admin', 'editor')),
   status text not null default 'active' check (status in ('active', 'disabled')),
@@ -137,6 +138,7 @@ create table if not exists public.users (
 );
 
 create index if not exists users_role_idx on public.users (role);
+create unique index if not exists users_username_lower_key on public.users (lower(username));
 
 -- 账号仅供服务端校验与用户管理使用：开启 RLS 且不创建任何公开策略，
 -- 只有 service_role key 可以读写。请确保服务端配置了 SUPABASE_SERVICE_ROLE_KEY。

@@ -13,6 +13,7 @@ export const site = {
     { href: "/posts", label: "随笔" },
     { href: "/gallery", label: "相册" },
     { href: "/about", label: "关于我" },
+    { href: "/register", label: "注册" },
   ],
   socials: [
     { label: "邮箱", value: "hello@linshen.dev", href: "mailto:hello@linshen.dev" },
