@@ -189,6 +189,19 @@ comment on column public.users.role is 'admin=管理员，editor=编辑，member
 
 
 -- =============================================================
+-- service_role 表权限
+-- RLS 对 service_role 不生效，但表级 GRANT 仍需显式授予，
+-- 否则后台登录等使用服务端密钥的接口会报 permission denied。
+-- =============================================================
+
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+
+
+-- =============================================================
 -- 拾光集 · 本地种子数据（与 lib/seed 内容一致）
 -- 在 Supabase SQL Editor 中执行，可重复运行
 -- =============================================================
