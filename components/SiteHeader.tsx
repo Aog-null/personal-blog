@@ -12,7 +12,7 @@ export function SiteHeader() {
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label={`${site.name} 首页`}>
           <span className="brand-mark" aria-hidden>
-            拾
+            醉
           </span>
           <span className="brand-text">
             <span className="brand-name">{site.name}</span>

@@ -1,13 +1,11 @@
 export const site = {
-  name: "拾光集",
-  owner: "林深",
-  role: "前端工程师 / 摄影爱好者",
-  tagline: "写代码，也写一些不着急的文字。",
-  description: "林深的个人博客：技术笔记、山野见闻与日常片段。",
+  name: "醉月集",
+  owner: "譕臣",
+  role: "古籍爱好者",
+  tagline: "譕臣者可与远举，顾忧者可与致道。",
+  description: "譕臣的个人博客：读书札记、古籍随笔与日常片段。",
   intro:
-    "白天写前端，周末背着相机往山里去。这里存放一些技术笔记、路上见闻，以及偶尔的碎碎念。更新不快，但每一篇都认真写。",
-  location: "杭州",
-  email: "hello@linshen.dev",
+    "可以叫我譕臣，名字取自《管子·形势解》：「譕臣者可与远举，顾忧者可与致道」。偶尔读一些古籍，《纳兰词》《小窗幽记》之类，也在这里记下一些读书与日常。",
   nav: [
     { href: "/", label: "首页" },
     { href: "/posts", label: "随笔" },
@@ -16,8 +14,12 @@ export const site = {
     { href: "/register", label: "注册" },
   ],
   socials: [
-    { label: "邮箱", value: "hello@linshen.dev", href: "mailto:hello@linshen.dev" },
-    { label: "GitHub", value: "github.com/linshen", href: "https://github.com/" },
-    { label: "小红书", value: "林深的光影笔记", href: "https://www.xiaohongshu.com/" },
+    {
+      label: "QQ",
+      value: "659726476",
+      href: "https://wpa.qq.com/msgrd?v=3&uin=659726476&site=qq&menu=yes",
+    },
+    { label: "微信", value: "aog421713", href: "" },
+    { label: "GitHub", value: "github.com/Aog-null", href: "https://github.com/Aog-null" },
   ],
 };

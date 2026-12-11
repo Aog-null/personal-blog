@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div className="footer-brand">
             <span className="brand-mark" aria-hidden>
-              拾
+              醉
             </span>
             <h2 className="footer-title">
               {site.name}
@@ -33,16 +33,22 @@ export function SiteFooter() {
           <div>
             <p className="footer-heading">联系</p>
             <div className="footer-links">
-              {site.socials.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                >
-                  {item.label} · {item.value}
-                </a>
-              ))}
+              {site.socials.map((item) =>
+                item.href ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                  >
+                    {item.label} · {item.value}
+                  </a>
+                ) : (
+                  <span key={item.label}>
+                    {item.label} · {item.value}
+                  </span>
+                ),
+              )}
             </div>
           </div>
         </div>
