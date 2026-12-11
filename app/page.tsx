@@ -25,9 +25,9 @@ export default async function HomePage() {
               {site.owner} · {site.role}
             </p>
             <h1 className="hero-title">
-              把日子过成
+              收一窗月色
               <br />
-              <em>可以回看的段落</em>
+              <em>读几卷闲书</em>
             </h1>
             <p className="hero-desc">{site.intro}</p>
 
@@ -36,7 +36,7 @@ export default async function HomePage() {
                 读几篇随笔 <span aria-hidden>→</span>
               </Link>
               <Link href="/about" className="btn btn-ghost">
-                关于我
+                关于譕臣
               </Link>
             </div>
 
@@ -62,13 +62,13 @@ export default async function HomePage() {
 
           <figure className="hero-figure">
             <div className="photo-card">
-              <img src="/gallery/forest-light.svg" alt="晨光穿过杉树林" />
+              <img src="/gallery/window-shadow.svg" alt="月光落在窗棂与书页上" />
               <figcaption>
-                <span>山野之间</span>
-                <span>2026 · 秋</span>
+                <span>窗下读书</span>
+                <span>2026 · 冬</span>
               </figcaption>
             </div>
-            <p className="figure-note">「周末的相机，比闹钟更准时。」</p>
+            <p className="figure-note">「月色好的夜里，书就读得慢一些。」</p>
           </figure>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default async function HomePage() {
           <div className="section-head">
             <div>
               <p className="eyebrow">01 / 最新随笔</p>
-              <h2>最近写下的几段</h2>
+              <h2>案头新记</h2>
             </div>
             <Link href="/posts" className="section-link">
               查看全部 {posts.length} 篇 <span aria-hidden>→</span>
@@ -94,9 +94,9 @@ export default async function HomePage() {
           <div className="section-head">
             <div>
               <p className="eyebrow">02 / 留言板</p>
-              <h2>来都来了，说句话吧</h2>
+              <h2>若有闲话，且留几句</h2>
             </div>
-            <p className="section-desc">留言会先经过审核，再出现在这里。不着急，我会慢慢看。</p>
+            <p className="section-desc">留言会先经我读过，再挂在这里。不着急，慢慢写。</p>
           </div>
 
           <MessageBoard initialMessages={messages} />

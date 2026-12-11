@@ -13,7 +13,7 @@ export function SiteFooter() {
             <h2 className="footer-title">
               {site.name}
               <br />
-              把日常写成可以回看的段落
+              收一窗月色，记几段闲书
             </h2>
             <p className="footer-desc">{site.tagline}</p>
           </div>
