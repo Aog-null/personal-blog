@@ -239,6 +239,7 @@ export async function getGalleryGroups(): Promise<GalleryGroup[]> {
     slug: group.slug,
     title: group.title,
     description: group.description ?? "",
+    sortOrder: group.sort_order ?? 0,
     images: [...(group.gallery_images ?? [])]
       .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
       .map((image) => ({
@@ -246,8 +247,128 @@ export async function getGalleryGroups(): Promise<GalleryGroup[]> {
         url: image.url,
         caption: image.caption ?? "",
         alt: image.alt ?? image.caption ?? "",
+        sortOrder: image.sort_order ?? 0,
       })),
   }));
+}
+
+export interface GalleryGroupInput {
+  slug: string;
+  title: string;
+  description: string;
+  sortOrder: number;
+}
+
+export interface GalleryImageInput {
+  url: string;
+  caption: string;
+  alt: string;
+  sortOrder: number;
+}
+
+function requireSupabaseWrites() {
+  if (!isSupabaseConfigured()) {
+    throw new Error("LOCAL_UNSUPPORTED");
+  }
+}
+
+export async function createGalleryGroup(input: GalleryGroupInput): Promise<string> {
+  requireSupabaseWrites();
+
+  const { data, error } = await getSupabase()
+    .from("gallery_groups")
+    .insert({
+      slug: input.slug,
+      title: input.title,
+      description: input.description,
+      sort_order: input.sortOrder,
+    })
+    .select("id")
+    .single();
+
+  if (error) {
+    if (error.code === "23505") throw new Error("GROUP_TAKEN");
+    throw new Error(`创建相册分组失败：${error.message}`);
+  }
+  return (data as { id: string }).id;
+}
+
+export async function updateGalleryGroup(id: string, input: GalleryGroupInput): Promise<boolean> {
+  requireSupabaseWrites();
+
+  const { error } = await getSupabase()
+    .from("gallery_groups")
+    .update({
+      slug: input.slug,
+      title: input.title,
+      description: input.description,
+      sort_order: input.sortOrder,
+    })
+    .eq("id", id);
+
+  if (error) {
+    if (error.code === "23505") throw new Error("GROUP_TAKEN");
+    throw new Error(`保存相册分组失败：${error.message}`);
+  }
+  return true;
+}
+
+export async function deleteGalleryGroup(id: string): Promise<boolean> {
+  requireSupabaseWrites();
+
+  const { error } = await getSupabase().from("gallery_groups").delete().eq("id", id);
+  if (error) throw new Error(`删除相册分组失败：${error.message}`);
+  return true;
+}
+
+export async function createGalleryImage(
+  groupId: string,
+  input: GalleryImageInput,
+): Promise<string> {
+  requireSupabaseWrites();
+
+  const { data, error } = await getSupabase()
+    .from("gallery_images")
+    .insert({
+      group_id: groupId,
+      url: input.url,
+      caption: input.caption,
+      alt: input.alt,
+      sort_order: input.sortOrder,
+    })
+    .select("id")
+    .single();
+
+  if (error) throw new Error(`添加照片失败：${error.message}`);
+  return (data as { id: string }).id;
+}
+
+export async function updateGalleryImage(
+  id: string,
+  input: GalleryImageInput,
+): Promise<boolean> {
+  requireSupabaseWrites();
+
+  const { error } = await getSupabase()
+    .from("gallery_images")
+    .update({
+      url: input.url,
+      caption: input.caption,
+      alt: input.alt,
+      sort_order: input.sortOrder,
+    })
+    .eq("id", id);
+
+  if (error) throw new Error(`保存照片失败：${error.message}`);
+  return true;
+}
+
+export async function deleteGalleryImage(id: string): Promise<boolean> {
+  requireSupabaseWrites();
+
+  const { error } = await getSupabase().from("gallery_images").delete().eq("id", id);
+  if (error) throw new Error(`删除照片失败：${error.message}`);
+  return true;
 }
 
 export async function getApprovedMessages(limit = 30): Promise<Message[]> {

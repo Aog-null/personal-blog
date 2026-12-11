@@ -31,6 +31,7 @@ export interface GalleryImage {
   url: string;
   caption: string;
   alt: string;
+  sortOrder?: number;
 }
 
 export interface GalleryGroup {
@@ -38,6 +39,7 @@ export interface GalleryGroup {
   slug: string;
   title: string;
   description: string;
+  sortOrder?: number;
   images: GalleryImage[];
 }
 

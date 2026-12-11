@@ -28,12 +28,20 @@ export function AdminNav({ user }: { user: User }) {
         </>
       )}
       {user.role === "admin" && (
-        <Link
-          href="/admin/users"
-          className={pathname.startsWith("/admin/users") ? "is-active" : ""}
-        >
-          用户管理
-        </Link>
+        <>
+          <Link
+            href="/admin/gallery"
+            className={pathname.startsWith("/admin/gallery") ? "is-active" : ""}
+          >
+            相册管理
+          </Link>
+          <Link
+            href="/admin/users"
+            className={pathname.startsWith("/admin/users") ? "is-active" : ""}
+          >
+            用户管理
+          </Link>
+        </>
       )}
       <Link
         href="/admin/account"
